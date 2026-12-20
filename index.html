@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Corporate Accounting – II | Unit I: Amalgamation, Absorption & External Reconstruction (AS-14)</title>
+  <style>
+    :root {
+      --primary: #1e3a5f;
+      --primary-light: #2b548a;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f1;
+      --bg: #f4f6f9;
+      --card: #ffffff;
+      --text: #1f2937;
+      --muted: #5b6574;
+      --border: #d9e1ec;
+      --warn-bg: #fff8e6;
+      --warn-border: #d97706;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Segoe UI", Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+      color: #fff;
+      padding: 28px 20px 22px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+      letter-spacing: 0.2px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      background: var(--card);
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .tab-btn {
+      padding: 8px 16px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      color: var(--primary);
+      border-radius: 6px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      background: #e8eef6;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 22px auto;
+      padding: 0 16px;
+    }
+
+    .section-panel {
+      display: none;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    }
+
+    .card h2 {
+      color: var(--primary);
+      font-size: 1.3rem;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent-soft);
+    }
+
+    .card h3 {
+      color: var(--accent);
+      font-size: 1.08rem;
+      margin: 16px 0 8px;
+    }
+
+    .sub-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .sub-tab-btn {
+      padding: 7px 14px;
+      border: 1px solid var(--accent);
+      background: #fff;
+      color: var(--accent);
+      border-radius: 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .sub-tab-btn.active,
+    .sub-tab-btn:hover {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .sub-panel {
+      display: none;
+    }
+
+    .sub-panel.active {
+      display: block;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      font-size: 0.93rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    tr:nth-child(even) td {
+      background: #f9fbfd;
+    }
+
+    .journal-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .journal-entry {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--primary);
+      border-radius: 6px;
+      padding: 12px 16px;
+      background: #fcfdff;
+    }
+
+    .journal-entry .step-title {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 6px;
+      font-size: 0.98rem;
+    }
+
+    .entry-grid {
+      display: grid;
+      grid-template-columns: 1fr 120px;
+      gap: 4px 12px;
+      font-family: "Consolas", "Courier New", monospace;
+      font-size: 0.92rem;
+      margin: 6px 0;
+    }
+
+    .entry-credit {
+      padding-left: 28px;
+    }
+
+    .entry-type {
+      text-align: right;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .note-box {
+      background: var(--warn-bg);
+      border-left: 4px solid var(--warn-border);
+      padding: 10px 14px;
+      border-radius: 4px;
+      font-size: 0.89rem;
+      color: #5c3a00;
+      margin-top: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 12px;
+      margin-left: 6px;
+    }
+
+    .flow-diagram {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 16px 0;
+      padding: 14px;
+      background: #f8fafc;
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+    }
+
+    .flow-box {
+      background: #fff;
+      border: 2px solid var(--primary);
+      color: var(--primary);
+      font-weight: 700;
+      padding: 10px 16px;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 0.9rem;
+      min-width: 130px;
+    }
+
+    .flow-box.new {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .flow-arrow {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .calc-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .calc-field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .calc-field input {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+
+    .calc-result {
+      background: var(--accent-soft);
+      border: 1px solid var(--accent);
+      color: var(--primary);
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-top: 12px;
+      text-align: center;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    @media (max-width: 640px) {
+      header h1 { font-size: 1.3rem; }
+      .entry-grid { grid-template-columns: 1fr 70px; font-size: 0.85rem; }
+      .entry-credit { padding-left: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Corporate Accounting – II | Unit I</h1>
+  <p>Amalgamation, Absorption &amp; External Reconstruction (AS-14) — Complete Journal Entries, Distinctions &amp; Purchase Consideration</p>
+</header>
+
+<nav class="nav-tabs" aria-label="Main sections">
+  <button class="tab-btn active" onclick="openTab('distinctions', this)">1. Detailed Distinctions</button>
+  <button class="tab-btn" onclick="openTab('selling-je', this)">2. Selling Co. Journal Entries</button>
+  <button class="tab-btn" onclick="openTab('purchasing-je', this)">3. Purchasing Co. Journal Entries</button>
+  <button class="tab-btn" onclick="openTab('pc-calc', this)">4. Purchase Consideration &amp; Calculator</button>
+</nav>
+
+<main class="container">
+
+  <!-- TAB 1: DETAILED DISTINCTIONS -->
+  <section id="distinctions" class="section-panel active">
+    <div class="card">
+      <h2>Visual Structure of Restructuring</h2>
+      <div class="flow-diagram">
+        <div>
+          <div style="text-align:center;font-weight:700;color:#1e3a5f;margin-bottom:6px;font-size:0.85rem;">AMALGAMATION</div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div class="flow-box">A Ltd. + B Ltd.<br><small>(Liquidated)</small></div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-box new">C Ltd.<br><small>(New Company)</small></div>
+          </div>
+        </div>
+        <div>
+          <div style="text-align:center;font-weight:700;color:#1e3a5f;margin-bottom:6px;font-size:0.85rem;">ABSORPTION</div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div class="flow-box">A Ltd. + B Ltd.<br><small>(B Liquidated)</small></div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-box new">A Ltd.<br><small>(Existing Co.)</small></div>
+          </div>
+        </div>
+        <div>
+          <div style="text-align:center;font-weight:700;color:#1e3a5f;margin-bottom:6px;font-size:0.85rem;">EXTERNAL RECONSTRUCTION</div>
+          <div style="display:flex;align-items:center;gap:6px;">
+            <div class="flow-box">Old A Ltd.<br><small>(Liquidated)</small></div>
+            <span class="flow-arrow">&rarr;</span>
+            <div class="flow-box new">New A Ltd.<br><small>(New Company)</small></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Table 1: Amalgamation vs. Absorption vs. External Reconstruction</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:20%;">Basis of Distinction</th>
+              <th style="width:26%;">Amalgamation</th>
+              <th style="width:27%;">Absorption</th>
+              <th style="width:27%;">External Reconstruction</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Meaning</strong></td>
+              <td>Two or more existing companies liquidate to form a brand-new company.</td>
+              <td>One existing strong company takes over the business of one or more existing companies.</td>
+              <td>One existing loss-making company liquidates to form a new company with the same/similar shareholders.</td>
+            </tr>
+            <tr>
+              <td><strong>Formation of New Company</strong></td>
+              <td><strong>Yes</strong> — a new company is formed.</td>
+              <td><strong>No</strong> — no new company is formed.</td>
+              <td><strong>Yes</strong> — a new company is formed.</td>
+            </tr>
+            <tr>
+              <td><strong>Number of Companies Liquidated</strong></td>
+              <td>Minimum <strong>two</strong> existing companies are liquidated.</td>
+              <td>Minimum <strong>one</strong> existing company is liquidated.</td>
+              <td><strong>Exactly one</strong> existing company is liquidated.</td>
+            </tr>
+            <tr>
+              <td><strong>Primary Objective</strong></td>
+              <td>Eliminate competition, achieve economies of scale, and grow market share.</td>
+              <td>Expansion, diversification, or acquiring a weaker competitor by an existing firm.</td>
+              <td>Financial revival, writing off accumulated losses, and reorganizing capital.</td>
+            </tr>
+            <tr>
+              <td><strong>Example Structure</strong></td>
+              <td>A Ltd. + B Ltd. &rarr; <strong>C Ltd.</strong> (new)</td>
+              <td>A Ltd. (existing) takes over B Ltd. &rarr; <strong>A Ltd.</strong></td>
+              <td>Old A Ltd. (sick) &rarr; <strong>New A Ltd.</strong></td>
+            </tr>
+            <tr>
+              <td><strong>Accounting Treatment (AS-14)</strong></td>
+              <td>Merger or Purchase method.</td>
+              <td>Purchase method (always).</td>
+              <td>Purchase method (generally).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Table 2: Amalgamation in the Nature of Merger vs. Purchase (AS-14)</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th style="width:24%;">Basis of Distinction</th>
+              <th style="width:38%;">Nature of Merger (Pooling of Interests)</th>
+              <th style="width:38%;">Nature of Purchase (Purchase Method)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>AS-14 Conditions</strong></td>
+              <td>All <strong>5 conditions</strong> of AS-14 must be satisfied.</td>
+              <td>If <strong>even one</strong> of the 5 conditions is not satisfied.</td>
+            </tr>
+            <tr>
+              <td><strong>Assets &amp; Liabilities Taken Over</strong></td>
+              <td><strong>All</strong> assets and liabilities of the transferor must be taken over.</td>
+              <td>Not mandatory to take over all assets and liabilities.</td>
+            </tr>
+            <tr>
+              <td><strong>Shareholders Continuing</strong></td>
+              <td>At least <strong>90%</strong> of equity shareholders (by face value) must become equity shareholders of the transferee.</td>
+              <td>No such 90% minimum requirement.</td>
+            </tr>
+            <tr>
+              <td><strong>Mode of Purchase Consideration</strong></td>
+              <td>Discharged <strong>wholly in equity shares</strong> (except cash for fractional shares).</td>
+              <td>Can be discharged in equity shares, preference shares, debentures, and/or cash.</td>
+            </tr>
+            <tr>
+              <td><strong>Business Continuity</strong></td>
+              <td>Intention to carry on the <strong>same business</strong> after amalgamation.</td>
+              <td>No requirement to continue the exact same business.</td>
+            </tr>
+            <tr>
+              <td><strong>Recording Values</strong></td>
+              <td>Assets, liabilities, and reserves recorded at <strong>book values</strong> (no revaluation).</td>
+              <td>Assets and liabilities recorded at <strong>agreed / revalued values</strong>.</td>
+            </tr>
+            <tr>
+              <td><strong>Treatment of Reserves</strong></td>
+              <td><strong>All reserves</strong> (both free and statutory) are merged and transferred.</td>
+              <td>Only <strong>statutory reserves</strong> are recorded (via Amalgamation Adjustment Reserve).</td>
+            </tr>
+            <tr>
+              <td><strong>Difference (PC vs. Net Assets)</strong></td>
+              <td>Adjusted in <strong>General Reserve / P&amp;L A/c</strong>.</td>
+              <td>Recognized as <strong>Goodwill</strong> (if excess) or <strong>Capital Reserve</strong> (if deficit).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 2: SELLING / TRANSFEROR COMPANY JOURNAL ENTRIES -->
+  <section id="selling-je" class="section-panel">
+    <div class="card">
+      <h2>In the Books of the Selling / Transferor Company <span class="badge">12 Step-by-Step Entries</span></h2>
+      <p style="color:var(--muted);margin-bottom:14px;">Exact order of journal entries to close the books of the old (transferor) company under AS-14.</p>
+
+      <div class="journal-list">
+        <div class="journal-entry">
+          <div class="step-title">1. Transferring All Assets Taken Over (at Book Value) to Realisation A/c</div>
+          <div class="entry-grid">
+            <div>Realisation A/c</div><div class="entry-type">Dr.</div>
+            <div class="entry-credit">To Sundry Assets A/c <em>(Individually, at book value)</em></div><div class="entry-type"></div>
+          </div>
+          <div class="note-box">Exclude fictitious assets (P&amp;L Dr. balance, Preliminary Expenses, Discount on Issue of Shares/Debentures) and Cash/Bank if not taken over.</div>
+        </div>
+
+        <div class="journal-entry">
+          <div class="step-title">2. Transferring All External Liabilities Taken Over (at Book Value) to Realisation A/c</div>
+          <div class="entry-grid">
+            <div>Sundry Liabilities A/c <em>(Individually, at book value)</em></div><div class="entry-type">Dr.</div>
+            <div class="entry-credit">To Realisation A/c</div><div class="entry-type"></div>
+          </div>
+          <div class="note-box">Only external liabilities (Creditors, Bills Payable, Debentures, Bank Overdraft) — NOT Share Capital or Reserves.</div>
+        </div>
+
+        <div class="journal-entry">
+          <div class="step-title">3. Purchase Consideration (PC) Due from the Purchasing Company</div>
+          <div class="entry-grid">
+            <div>Purchasing Company A/c</div><div class="entry-type">Dr.</div>
+            <div class="entry-credit">To Realisation A/c</div><div class="entry-type"></div>
+          </div>
+        </div>
+
+        <div class="journal-entry">
+          <div class="step-title">4. Receipt of Purchase Consideration</div>
+          <div class="entry-grid">
+            <div>Equity Shares in Purchasing Co. A/c</div><div class="entry-type">Dr.</div>
+            <div>Preference Shares in Purchasing Co. A/c</div><div class="entry-type">Dr.</div>
+            <div>Debentures in Purchasing Co. A/c</div><div class="entry-type">Dr.</div>
+            <div>Cash / Bank A/c</div><div class="entry-type">Dr.</div>
+            <div class="entry-credit">To Purchasing Company A/c</div><div class="entry-type"></div>
+          </div>
+        </div>
+
+        <div class="journal-entry">
+          <div class="step-title">5. Sale of Assets NOT Taken Over by the Purchasing Company</div>
+          <div class="entry-grid">
+            <div>Bank A/c</div><div class="entry-type">Dr.</div>
+            <div class="entry-credit">To Realisation A/c <em>(if already transferred to Realisation)</em></div><div class="entry-type"></div>
+            <div class="entry-credit"><em>(OR)</em> To Particular Asset A/c <em>(if not transferred; profit/loss goes to Realisation A/c)</em></div><div class="entry-type"></div>
+          </div>
+        </div>
+
+        <div class="journal-entry">
+          <div class="step-title">6. Settlement of Liabilities NOT Taken Over by the Purchasing Company</div>
+          <div class="entry-grid">
+            <div>Particular Liability A/c <em>(Book value)</em></div><div class="entry-type">Dr.</div>
+            <div>Realisation A/c <em>(if paid at a loss / premium)</em></div><div class="entry-type">Dr.</div>
+            <div class="entry-credit">To Bank A/c <em>(Actual amount paid)</em></div><div class="entry-type"></div>
+            <div class="entry-credit">To Realisation A/c <em>(if settled at a profit / discount)</em></div><div class="entry-type"></div>
+          </div>
+        </div>
+
+        <div class="journal-entry">
+          <div class="step-title">7. Realisation / Liquidation Expenses</div>
+          <div class="entry-grid">
+            <div><strong>Case (a) Borne &amp; paid by Selling Co.:</strong> Realisation A/c</div><div class="entry-type">Dr.</div>
+            <div class="entry-credit">To Bank A/c</div><div class="entry-type"></div>
+            <div><strong>Case (b) Borne by Purchasing Co.:</strong> <em>No entry in Selling Co.'s books</em></div><div class="entry-type"></div>
+            <div><strong>Case (c) Paid by Selling Co., reimbursed by Purchasing Co.:</strong> Purchasing Co. A/c</div><div class="entry-type">Dr.</div>
+            <div class="entry-credit">To Bank A/c <em>(When reimbursed: Bank A/c Dr. / To Purchasing Co. A/c)</em></div><div class="entry-type"></div>
+          </div>
+        </div>
+
+        <div class="journal-entry">
+          <div class="step-title">8. Closing Preference Share Capital (if any)</div>
+          <div class="entry-grid">
+            <div>Preference Share Capital A/c</div><div class="entry-type">Dr.</div>
+            <div>Realisation A/c <em>(if settled at premium)</em></div><div class="entry-type">Dr.</div>
+            <div class="entry-credit">To Preference Shareholders A/c <em>(or To Realisation A/c if at discount)</em></div><div class="entry-type"></div>
+            <div>Preference Shareholders A/c <em>(On payment)</em></div><div class="entry-type">Dr.</div>
+            <div class="entry-credit">To Preference Shares in Purchasing Co. A/c / Cash A/c</div><div class="entry-type"></div>
+          </div>
+        </div>
+
+        <div class="journal-entry">
+          <div class="step-title">9. Transferring Realisation Profit or Loss to Equity Shareholders A/c</div>
+          <div class="entry-grid">
+            <div><strong>If Profit:</strong> Realisation A/c</div><div class="entry-type">Dr.</div>
+            <div class="entry-credit">To Equity Shareholders A/c</div><div class="entry-type"></div>
+            <div><strong>If Loss:</strong> Equity Shareholders A/c</div><div class="entry-type">Dr.</div>
+            <div class="entry-credit">To Realisation A/c</div><div class="entry-type"></div>
+          </div>
+        </div>
+
+        <div class="journal-entry">
+          <div class="step-title">10. Transferring Equity Share Capital, Reserves &amp; Surplus to Equity Shareholders A/c</div>
+          <div class="entry-grid">
+            <div>Equity Share Capital A/c</div><div class="entry-type">Dr.</div>
+            <div>General Reserve A/c</div><div class="entry-type">Dr.</div>
+            <div>Profit &amp; Loss A/c (Cr. balance)</div><div class="entry-type">Dr.</div>
+            <div>Capital Reserve / Securities Premium A/c</div><div class="entry-type">Dr.</div>
+            <div class="entry-credit">To Equity Shareholders A/c</div><div class="entry-type"></div>
+          </div>
+        </div>
+
+        <div class="journal-entry">
+          <div class="step-title">11. Transferring Fictitious Assets / Accumulated Losses to Equity Shareholders A/c</div>
+          <div class="entry-grid">
+            <div>Equity Shareholders A/c</div><div class="entry-type">Dr.</div>
+            <div class="entry-credit">To Profit &amp; Loss A/c (Dr. balance)</div><div class="entry-type"></div>
+            <div class="entry-credit">To Preliminary Expenses A/c</div><div class="entry-type"></div>
+            <div class="entry-credit">To Discount on Issue of Shares / Debentures A/c</div><div class="entry-type"></div>
+          </div>
+        </div>
+
+        <div class="journal-entry">
+          <div class="step-title">12. Final Settlement of Equity Shareholders</div>
+          <div class="entry-grid">
+            <div>Equity Shareholders A/c</div><div class="entry-type">Dr.</div>
+            <div class="entry-credit">To Equity Shares in Purchasing Co. A/c</div><div class="entry-type"></div>
+            <div class="entry-credit">To Cash / Bank A/c</div><div class="entry-type"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 3: PURCHASING / TRANSFEREE COMPANY JOURNAL ENTRIES -->
+  <section id="purchasing-je" class="section-panel">
+    <div class="card">
+      <h2>In the Books of the Purchasing / Transferee Company (AS-14)</h2>
+      <div class="sub-tabs">
+        <button class="sub-tab-btn active" onclick="openSubTab('merger-method', this)">Method 1: Pooling of Interests (Merger)</button>
+        <button class="sub-tab-btn" onclick="openSubTab('purchase-method', this)">Method 2: Purchase Method</button>
+      </div>
+
+      <!-- POOLING OF INTERESTS -->
+      <div id="merger-method" class="sub-panel active">
+        <div class="journal-list">
+          <div class="journal-entry">
+            <div class="step-title">1. Purchase Consideration Due</div>
+            <div class="entry-grid">
+              <div>Business Purchase A/c</div><div class="entry-type">Dr.</div>
+              <div class="entry-credit">To Liquidator of Transferor Co. A/c</div><div class="entry-type"></div>
+            </div>
+          </div>
+
+          <div class="journal-entry">
+            <div class="step-title">2. Taking Over Assets, Liabilities &amp; Reserves (at Book Values)</div>
+            <div class="entry-grid">
+              <div>Sundry Assets A/c <em>(at book value)</em></div><div class="entry-type">Dr.</div>
+              <div>General Reserve / P&amp;L A/c <em>(balancing figure if PC &gt; Net Assets)</em></div><div class="entry-type">Dr.</div>
+              <div class="entry-credit">To Sundry Liabilities A/c <em>(at book value)</em></div><div class="entry-type"></div>
+              <div class="entry-credit">To Statutory &amp; Free Reserves A/c <em>(existing reserves of transferor)</em></div><div class="entry-type"></div>
+              <div class="entry-credit">To Business Purchase A/c</div><div class="entry-type"></div>
+              <div class="entry-credit">To General Reserve / Capital Reserve A/c <em>(balancing figure if PC &lt; Net Assets)</em></div><div class="entry-type"></div>
+            </div>
+          </div>
+
+          <div class="journal-entry">
+            <div class="step-title">3. Discharging Purchase Consideration</div>
+            <div class="entry-grid">
+              <div>Liquidator of Transferor Co. A/c</div><div class="entry-type">Dr.</div>
+              <div class="entry-credit">To Equity Share Capital A/c</div><div class="entry-type"></div>
+              <div class="entry-credit">To Preference Share Capital A/c</div><div class="entry-type"></div>
+              <div class="entry-credit">To Securities Premium A/c <em>(if issued at premium)</em></div><div class="entry-type"></div>
+              <div class="entry-credit">To Cash / Bank A/c <em>(for fractional shares)</em></div><div class="entry-type"></div>
+            </div>
+          </div>
+
+          <div class="journal-entry">
+            <div class="step-title">4. Liquidation Expenses Paid by Purchasing Co.</div>
+            <div class="entry-grid">
+              <div>General Reserve / P&amp;L A/c</div><div class="entry-type">Dr.</div>
+              <div class="entry-credit">To Bank A/c</div><div class="entry-type"></div>
+            </div>
+          </div>
+
+          <div class="journal-entry">
+            <div class="step-title">5. Formation / Preliminary Expenses of Purchasing Co.</div>
+            <div class="entry-grid">
+              <div>Preliminary Expenses A/c</div><div class="entry-type">Dr.</div>
+              <div class="entry-credit">To Bank A/c</div><div class="entry-type"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PURCHASE METHOD -->
+      <div id="purchase-method" class="sub-panel">
+        <div class="journal-list">
+          <div class="journal-entry">
+            <div class="step-title">1. Purchase Consideration Due</div>
+            <div class="entry-grid">
+              <div>Business Purchase A/c</div><div class="entry-type">Dr.</div>
+              <div class="entry-credit">To Liquidator of Transferor Co. A/c</div><div class="entry-type"></div>
+            </div>
+          </div>
+
+          <div class="journal-entry">
+            <div class="step-title">2. Taking Over Assets &amp; Liabilities (at Agreed / Revalued Values)</div>
+            <div class="entry-grid">
+              <div>Sundry Assets A/c <em>(at agreed values)</em></div><div class="entry-type">Dr.</div>
+              <div><strong>Goodwill A/c</strong> <em>(if PC &gt; Net Assets taken over)</em></div><div class="entry-type">Dr.</div>
+              <div class="entry-credit">To Sundry Liabilities A/c <em>(at agreed values)</em></div><div class="entry-type"></div>
+              <div class="entry-credit">To Business Purchase A/c</div><div class="entry-type"></div>
+              <div class="entry-credit">To <strong>Capital Reserve A/c</strong> <em>(if PC &lt; Net Assets taken over)</em></div><div class="entry-type"></div>
+            </div>
+          </div>
+
+          <div class="journal-entry">
+            <div class="step-title">3. Discharging Purchase Consideration</div>
+            <div class="entry-grid">
+              <div>Liquidator of Transferor Co. A/c</div><div class="entry-type">Dr.</div>
+              <div class="entry-credit">To Equity Share Capital A/c</div><div class="entry-type"></div>
+              <div class="entry-credit">To Preference Share Capital A/c</div><div class="entry-type"></div>
+              <div class="entry-credit">To Securities Premium A/c <em>(if issued at premium)</em></div><div class="entry-type"></div>
+              <div class="entry-credit">To Debentures A/c</div><div class="entry-type"></div>
+              <div class="entry-credit">To Cash / Bank A/c</div><div class="entry-type"></div>
+            </div>
+          </div>
+
+          <div class="journal-entry">
+            <div class="step-title">4. Carrying Forward Statutory Reserves (e.g., Investment Allowance Reserve)</div>
+            <div class="entry-grid">
+              <div>Amalgamation Adjustment Reserve A/c</div><div class="entry-type">Dr.</div>
+              <div class="entry-credit">To Statutory Reserve A/c</div><div class="entry-type"></div>
+            </div>
+            <div class="note-box">Shown as a negative reserve under Reserves &amp; Surplus / Assets side per Schedule III.</div>
+          </div>
+
+          <div class="journal-entry">
+            <div class="step-title">5. Liquidation Expenses Paid by Purchasing Co.</div>
+            <div class="entry-grid">
+              <div>Goodwill A/c <em>(or Capital Reserve A/c)</em></div><div class="entry-type">Dr.</div>
+              <div class="entry-credit">To Bank A/c</div><div class="entry-type"></div>
+            </div>
+          </div>
+
+          <div class="journal-entry">
+            <div class="step-title">6. Formation / Preliminary Expenses of Purchasing Co.</div>
+            <div class="entry-grid">
+              <div>Preliminary Expenses A/c</div><div class="entry-type">Dr.</div>
+              <div class="entry-credit">To Bank A/c</div><div class="entry-type"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB 4: PURCHASE CONSIDERATION CALCULATOR -->
+  <section id="pc-calc" class="section-panel">
+    <div class="card">
+      <h2>Interactive Purchase Consideration (PC) Calculator</h2>
+      <p style="color:var(--muted);margin-bottom:12px;">Quickly verify Purchase Consideration under the two primary AS-14 methods: <strong>Net Assets Method</strong> and <strong>Net Payments Method</strong>.</p>
+
+      <h3>A. Net Assets Method</h3>
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label for="na-assets">Agreed Value of Assets Taken Over (₹)</label>
+          <input type="number" id="na-assets" value="2000000" oninput="calcNetAssets()" />
+        </div>
+        <div class="calc-field">
+          <label for="na-liab">Agreed Value of Liabilities Taken Over (₹)</label>
+          <input type="number" id="na-liab" value="350000" oninput="calcNetAssets()" />
+        </div>
+      </div>
+      <div id="na-result" class="calc-result">Purchase Consideration = ₹16,50,000</div>
+
+      <h3 style="margin-top:24px;">B. Net Payments Method</h3>
+      <div class="calc-grid">
+        <div class="calc-field">
+          <label for="np-eq">Equity Shares Issued (₹)</label>
+          <input type="number" id="np-eq" value="100000" oninput="calcNetPayments()" />
+        </div>
+        <div class="calc-field">
+          <label for="np-pref">Preference Shares Issued (₹)</label>
+          <input type="number" id="np-pref" value="20000" oninput="calcNetPayments()" />
+        </div>
+        <div class="calc-field">
+          <label for="np-deb">Debentures / Cash Paid to Shareholders (₹)</label>
+          <input type="number" id="np-deb" value="10000" oninput="calcNetPayments()" />
+        </div>
+      </div>
+      <div id="np-result" class="calc-result">Purchase Consideration = ₹1,30,000</div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+  function openTab(tabId, btn) {
+    document.querySelectorAll('.section-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(tabId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function openSubTab(subId, btn) {
+    document.querySelectorAll('.sub-panel').forEach(p => p.classList.remove('active'));
+    document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(subId).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function formatINR(num) {
+    return '₹' + Number(num || 0).toLocaleString('en-IN');
+  }
+
+  function calcNetAssets() {
+    const assets = parseFloat(document.getElementById('na-assets').value) || 0;
+    const liab = parseFloat(document.getElementById('na-liab').value) || 0;
+    document.getElementById('na-result').textContent = 'Purchase Consideration = ' + formatINR(assets - liab);
+  }
+
+  function calcNetPayments() {
+    const eq = parseFloat(document.getElementById('np-eq').value) || 0;
+    const pref = parseFloat(document.getElementById('np-pref').value) || 0;
+    const deb = parseFloat(document.getElementById('np-deb').value) || 0;
+    document.getElementById('np-result').textContent = 'Purchase Consideration = ' + formatINR(eq + pref + deb);
+  }
+</script>
+
+</body>
+</html>
